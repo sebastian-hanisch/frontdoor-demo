@@ -64,8 +64,8 @@ PRESETS = {
 PRESET_HELP = {
     "Grundfall (Voreinstellung)": "Alle Annahmen gelten: Der Confounder ist verborgen, die Wirkung läuft ganz über den Mediator. Die Frontdoor trifft, so genau wie das unmögliche Backdoor-Orakel.",
     "Direkte Wirkung": "Ein Pfeil von der Regel direkt auf den Servicegrad: Die Frontdoor schätzt nur den Weg über den Bestand und verfehlt die Gesamtwirkung um den direkten Teil.",
-    "Confounder wirkt auf den Mediator": "Die Standortqualität beeinflusst auch den Bestand: Der Rückweg zum Mediator ist offen, die Frontdoor ist verzerrt.",
+    "Confounder wirkt auf den Mediator": "Die Standortqualität beeinflusst auch den Bestand: Weil U jetzt Regel, Bestand und Servicegrad bewegt, sind beide Schritte verzerrt und damit auch die Frontdoor.",
     "Zweiter Confounder": "Eine zweite verborgene Ursache wirkt auf Bestand und Servicegrad: Der Rückweg vom Mediator zum Ergebnis ist nicht mehr durch x blockiert.",
-    "Messfehler im Mediator": "Der Bestand ist nur mit Rauschen gemessen: Der zweite Schritt wird zum Nullpunkt gezogen, die Frontdoor unterschätzt die Wirkung.",
+    "Messfehler im Mediator": "Der Bestand ist nur mit Rauschen gemessen: Der zweite Schritt wird zum Nullpunkt gezogen, die Frontdoor unterschätzt die Wirkung. Dass die Kontrolle für den Bestand hier nahe an der Wahrheit liegt, ist Zufall: Ihr Grenzwert ist bei Rauschen 1,0 gleich 1,00, bei 0,5 aber 0,70 und bei 1,5 schon 1,19.",
     "Schwacher erster Schritt": "Die Regel bewegt den Bestand kaum: Die Wirkung ist klein, das Intervall in Relation zu ihr breit. Die Kontrolle für den Bestand trifft bei c = 0,5 zufällig, hier nicht.",
 }

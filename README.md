@@ -40,13 +40,13 @@ Alle Zahlen stehen in `tests/test_claims.py`. Wahrheit 1,00 im Grundfall, Verzer
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Kein direkter Pfeil von der Regel auf das Ergebnis** | Die Frontdoor schätzt nur den Weg über den Mediator und verfehlt den direkten Teil (Experiment 2). | Wann geht es gar nicht? |
-| **Der Confounder erreicht den Mediator nicht** | Der erste Schritt ist verzerrt, die Frontdoor ebenfalls (Experiment 2). | Wann geht es gar nicht? |
+| **Der Confounder erreicht den Mediator nicht** | Beide Schritte sind verzerrt, die Frontdoor damit auch (Experiment 2). | Wann geht es gar nicht? |
 | **Kein zweiter Confounder zwischen Mediator und Ergebnis** | Der Rückweg vom Mediator zum Ergebnis ist nicht blockiert (Experiment 2). | Sensitivität und Falsifikation |
 | **Der Mediator ist genau gemessen** | Messrauschen zieht den zweiten Schritt zum Nullpunkt: bei Rauschen 1,0 halbiert sich die Schätzung (Experiment 2). | Sensitivität und Falsifikation |
 | **Die Struktur ist bekannt** | Mit nur X, M und Y lässt sich keine der Annahmen aus den Daten prüfen; ein falsches Diagramm gibt eine sichere, aber falsche Zahl. | Wie falsch darf das Diagramm sein? |
 | **Es gibt überhaupt eine Vordertür** | In rund jedem zehnten der erzeugten 7-Knoten-Diagramme mit verborgener Ursache existiert eine gültige Menge (Experiment 4). | Instrumente |
 
-Die Zahlen gelten für dieses erfundene Vehikel (linear-gaußsch, ein Mediator, Einheitsrauschen); die Frontdoor-Formel selbst gilt allgemein, ihre linearen Zahlen hier nicht. „Wahrheit“ ist das simulierte Modell, nicht ein Befund über echte Standorte. Die Quellen im 📐-Expander sind aus dem Gedächtnis, nicht geprüft.
+Die Zahlen gelten für dieses erfundene Vehikel (linear-gaußsch, ein Mediator, Einheitsrauschen); die Frontdoor-Formel selbst gilt allgemein, ihre linearen Zahlen hier nicht. „Wahrheit“ ist das simulierte Modell, nicht ein Befund über echte Standorte.
 
 ## Bezug zu den Nachbarn im Portfolio
 

@@ -52,6 +52,16 @@ def test_population_under_each_violation():
     assert p["control"] == pytest.approx(p["truth"])                                                              # die Koinzidenz bei c = 0,5
 
 
+def test_confounder_on_the_mediator_biases_both_steps():
+    p = E.population_estimates(W.World(f=0.3))
+    assert p["c"] == pytest.approx(1.15, abs=1e-3) and p["d"] == pytest.approx(1.1435, abs=1e-3)
+
+
+def test_control_hits_the_truth_at_noise_one_only_by_coincidence():
+    limits = {s: E.population_estimates(W.World(noise=s))["control"] for s in (0.5, 1.0, 1.5)}
+    assert limits[1.0] == pytest.approx(1.0) and limits[0.5] == pytest.approx(0.70, abs=0.005) and limits[1.5] == pytest.approx(1.19, abs=0.005)
+
+
 def test_observed_covariance_adds_only_the_noise_variance():
     w = W.World(noise=0.8)
     cov, obs = W.population(w)[0], E.observed_covariance(w)

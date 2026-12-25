@@ -119,7 +119,7 @@ with st.sidebar:
     d_ = st.slider("Zweiter Schritt d (Bestand → Servicegrad)", *bounds("d_slider"), step=C.D_STEP, key="d_slider", help="Wirkung des Bestands auf den Servicegrad. Die Gesamtwirkung der Regel ist c · d.")
     st.markdown("**Verletzte Annahmen**")
     e_ = st.slider("Direkte Wirkung Regel → Servicegrad", *bounds("e_slider"), step=C.E_STEP, key="e_slider", help="Ein Pfeil an der Vordertür vorbei: Die Frontdoor sieht ihn nicht.")
-    f_ = st.slider("Standortqualität wirkt auf den Bestand", *bounds("f_slider"), step=C.F_STEP, key="f_slider", help="Der verborgene Confounder erreicht den Mediator: Der erste Schritt ist verzerrt.")
+    f_ = st.slider("Standortqualität wirkt auf den Bestand", *bounds("f_slider"), step=C.F_STEP, key="f_slider", help="Der verborgene Confounder erreicht den Mediator: Beide Schritte sind verzerrt.")
     g_ = st.slider("Zweiter Confounder (Bestand und Servicegrad)", *bounds("g_slider"), step=C.G_STEP, key="g_slider", help="Eine zweite verborgene Ursache für Bestand und Servicegrad: Der zweite Schritt ist verzerrt.")
     noise = st.slider("Messrauschen im Bestand", *bounds("noise_slider"), step=C.NOISE_STEP, key="noise_slider", help="Standardabweichung des Messfehlers im Mediator (die Streuung des Bestands ohne Fehler ist bei der Voreinstellung etwa 1,7).")
     st.markdown("**Daten**")
@@ -209,7 +209,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Kein direkter Pfeil von der Regel auf das Ergebnis** | Die Frontdoor schätzt nur den Weg über den Mediator und verfehlt den direkten Teil (Experiment 2). | Wann geht es gar nicht? |
-| **Der Confounder erreicht den Mediator nicht** | Der erste Schritt ist verzerrt, die Frontdoor ebenfalls (Experiment 2). | Wann geht es gar nicht? |
+| **Der Confounder erreicht den Mediator nicht** | Beide Schritte sind verzerrt, die Frontdoor damit auch (Experiment 2). | Wann geht es gar nicht? |
 | **Kein zweiter Confounder zwischen Mediator und Ergebnis** | Der Rückweg vom Mediator zum Ergebnis ist nicht blockiert (Experiment 2). | Sensitivität und Falsifikation |
 | **Der Mediator ist genau gemessen** | Messrauschen zieht den zweiten Schritt zum Nullpunkt: bei Rauschen 1,0 halbiert sich die Schätzung (Experiment 2). | Sensitivität und Falsifikation |
 | **Die Struktur ist bekannt** | Mit nur X, M und Y lässt sich keine der Annahmen aus den Daten prüfen; ein falsches Diagramm gibt eine sichere, aber falsche Zahl. | Wie falsch darf das Diagramm sein? |
@@ -235,8 +235,9 @@ $M_k \sim X$ und $\hat\theta$ aus $Y \sim M + X$.
 **Verzerrung ohne die Annahmen.** Mit dem Messfehler $\sigma$ im Mediator wird $\hat d$ um den Faktor $\mathrm{Var}(M \mid X)/(\mathrm{Var}(M \mid X) + \sigma^2)$ gestaucht; mit einer direkten Wirkung $e$ fehlt $e$ in
 der Schätzung ($\hat c \hat d = cd$ statt $cd + e$).
 
-**Literatur.** J. Pearl, *Causal diagrams for empirical research*, Biometrika 82, 1995; J. Pearl, *Causality*, 2. Auflage, 2009; I. Shpitser, J. Pearl, *Identification of joint interventional
-distributions in recursive semi-Markovian causal models*, AAAI 2006 (alle aus dem Gedächtnis, nicht geprüft).
+**Literatur.** J. Pearl, *Causal diagrams for empirical research*, Biometrika 82(4), 1995 (Theorem 2: das Kriterium und die Formel); J. Pearl, *Causal inference in statistics: An overview*,
+Statistics Surveys 3, 2009 (Abschnitt 3.3.2: die Rechnung in zwei Schritten); I. Shpitser, J. Pearl, *Identification of joint interventional distributions in recursive semi-Markovian causal models*,
+AAAI 2006 (notwendige und hinreichende Bedingung dafür, dass eine Wirkung aus Diagramm und beobachteter Verteilung bestimmbar ist).
         """
     )
 
